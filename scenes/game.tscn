@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://djwewioeynbpj"]
+
+[ext_resource type="PackedScene" uid="uid://b1gl7bx2po703" path="res://scenes/scoreboard.tscn" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://scenes/ball.tscn" id="1_lnu2h"]
+[ext_resource type="AudioStream" uid="uid://dg462155cdtog" path="res://assets/audio/hit.wav" id="1_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://qet1tfjqc86l" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://d00wu2ostgydv" path="res://scripts/frame_counter.gd" id="1_vtaks"]
+[ext_resource type="PackedScene" uid="uid://b6ql4m0c1bdlw" path="res://scenes/horizontal_wall.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://bgrhkn255jqto" path="res://scenes/enemy.tscn" id="4_p57ef"]
+[ext_resource type="Texture2D" uid="uid://bqa61is3ahnmy" path="res://assets/sprites/paddle.png" id="5_iywne"]
+[ext_resource type="AudioStream" uid="uid://c6gledqfpdrtd" path="res://assets/audio/ball_out.wav" id="8_gee14"]
+[ext_resource type="Script" uid="uid://cxi1th624yofl" path="res://scripts/pause_overlay.gd" id="9_0tnpc"]
+[ext_resource type="Script" uid="uid://ctgh67cp6lp0y" path="res://scripts/win_loss_overlay.gd" id="11_kvpfn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(16, 720)
+
+[node name="Game" type="Node2D" unique_id=289407762]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1574504070]
+position = Vector2(640, 360)
+
+[node name="Controls" type="Label" parent="." unique_id=1848431988]
+z_index = 5
+offset_left = 1080.0
+offset_right = 1272.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "[esc] Pause    [R] reset    [Q] quit"
+horizontal_alignment = 2
+resize_font_to_fit = true
+
+[node name="FrameCounter" type="Label" parent="." unique_id=1293048730]
+process_mode = 3
+z_index = 5
+offset_left = 8.0
+offset_right = 64.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+resize_font_to_fit = true
+script = ExtResource("1_vtaks")
+
+[node name="Board" type="ColorRect" parent="." unique_id=1384935825]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+[node name="Scoreboard" parent="." unique_id=498049102 instance=ExtResource("1_lbhrr")]
+offset_left = 472.0
+offset_top = 40.0
+offset_right = 808.0
+offset_bottom = 88.0
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 1
+
+[node name="Ball" parent="." unique_id=1236797110 instance=ExtResource("1_lnu2h")]
+z_index = 5
+position = Vector2(640, 360)
+scale = Vector2(0.5, 0.5)
+
+[node name="Player" parent="." unique_id=1104631515 groups=["player"] instance=ExtResource("1_uwrxv")]
+position = Vector2(80, 360)
+collision_mask = 2
+
+[node name="Enemy" parent="." unique_id=1705020137 groups=["enemy"] instance=ExtResource("4_p57ef")]
+position = Vector2(1200, 360)
+collision_mask = 2
+
+[node name="CenterLine" type="Sprite2D" parent="." unique_id=142782758]
+position = Vector2(640, 360)
+scale = Vector2(0.5, 5.375)
+texture = ExtResource("5_iywne")
+
+[node name="HorizontalWall1" parent="." unique_id=577414904 groups=["horizontal_wall"] instance=ExtResource("4_lbhrr")]
+position = Vector2(640, 8)
+scale = Vector2(80, 1)
+
+[node name="HorizontalWall2" parent="." unique_id=389894634 groups=["horizontal_wall"] instance=ExtResource("4_lbhrr")]
+position = Vector2(640, 712)
+scale = Vector2(80, 1)
+
+[node name="PlayerSide" type="StaticBody2D" parent="." unique_id=930264292 groups=["player_wall"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerSide" unique_id=1657400511]
+position = Vector2(-8, 360)
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="EnemySide" type="StaticBody2D" parent="." unique_id=632039839 groups=["enemy_wall"]]
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySide" unique_id=1771026490]
+position = Vector2(1288, 360)
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="PaddleHitAudio" type="AudioStreamPlayer2D" parent="." unique_id=2091284312]
+process_mode = 3
+stream = ExtResource("1_u5sy4")
+
+[node name="WallHitAudio" type="AudioStreamPlayer2D" parent="." unique_id=2111765072]
+process_mode = 3
+stream = ExtResource("1_u5sy4")
+volume_db = -5.0
+pitch_scale = 0.5
+
+[node name="BallOutAudio" type="AudioStreamPlayer2D" parent="." unique_id=1843196768]
+process_mode = 3
+stream = ExtResource("8_gee14")
+
+[node name="StartOverlay" type="CanvasLayer" parent="." unique_id=742918055]
+visible = false
+
+[node name="GreyBackground" type="ColorRect" parent="StartOverlay" unique_id=718606225]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="CountdownLabel" type="Label" parent="StartOverlay" unique_id=419805586]
+offset_left = 512.0
+offset_top = 296.0
+offset_right = 768.0
+offset_bottom = 424.0
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="PauseOverlay" type="CanvasLayer" parent="." unique_id=143923331]
+process_mode = 3
+visible = false
+script = ExtResource("9_0tnpc")
+
+[node name="GreyBackground" type="ColorRect" parent="PauseOverlay" unique_id=1949909516]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay" unique_id=936928390]
+offset_left = 512.0
+offset_top = 248.0
+offset_right = 768.0
+offset_bottom = 312.0
+text = "[esc] Resume"
+
+[node name="ResetButton" type="Button" parent="PauseOverlay" unique_id=1868922061]
+offset_left = 512.0
+offset_top = 328.0
+offset_right = 768.0
+offset_bottom = 392.0
+text = "[R] Reset"
+
+[node name="QuitButton" type="Button" parent="PauseOverlay" unique_id=631964834]
+offset_left = 512.0
+offset_top = 408.0
+offset_right = 768.0
+offset_bottom = 472.0
+text = "[Q] Quit"
+
+[node name="WinLossOverlay" type="CanvasLayer" parent="." unique_id=1532848164]
+process_mode = 3
+visible = false
+script = ExtResource("11_kvpfn")
+
+[node name="GreyBackground" type="ColorRect" parent="WinLossOverlay" unique_id=228682718]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="WinLossLabel" type="Label" parent="WinLossOverlay" unique_id=845191236]
+offset_left = 448.0
+offset_top = 184.0
+offset_right = 832.0
+offset_bottom = 312.0
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="ResetButton" type="Button" parent="WinLossOverlay" unique_id=1653146375]
+offset_left = 512.0
+offset_top = 328.0
+offset_right = 768.0
+offset_bottom = 392.0
+text = "[R] Reset"
+
+[node name="QuitButton" type="Button" parent="WinLossOverlay" unique_id=1592475362]
+offset_left = 512.0
+offset_top = 408.0
+offset_right = 768.0
+offset_bottom = 472.0
+text = "[Q] Quit"
+
+[connection signal="pressed" from="PauseOverlay/ResumeButton" to="PauseOverlay" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseOverlay/ResetButton" to="PauseOverlay" method="_on_reset_button_pressed"]
+[connection signal="pressed" from="PauseOverlay/QuitButton" to="PauseOverlay" method="_on_quit_button_pressed"]
+[connection signal="pressed" from="WinLossOverlay/ResetButton" to="WinLossOverlay" method="_on_reset_button_pressed"]
+[connection signal="pressed" from="WinLossOverlay/QuitButton" to="WinLossOverlay" method="_on_quit_button_pressed"]

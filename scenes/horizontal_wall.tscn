@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b6ql4m0c1bdlw"]
+
+[ext_resource type="Texture2D" uid="uid://bqa61is3ahnmy" path="res://assets/sprites/paddle.png" id="1_3qwmc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7hmd8"]
+size = Vector2(16, 16)
+
+[node name="Horizontal Wall" type="StaticBody2D" unique_id=577414904]
+collision_layer = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23731249]
+rotation = 1.5707964
+scale = Vector2(0.5, 0.125)
+texture = ExtResource("1_3qwmc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1866468757]
+shape = SubResource("RectangleShape2D_7hmd8")

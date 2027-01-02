@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b1gl7bx2po703"]
+
+[ext_resource type="Script" uid="uid://pglpfyvhjjqt" path="res://scripts/scoreboard.gd" id="1_ucmtr"]
+
+[node name="Scoreboard" type="Label" unique_id=498049102]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("1_ucmtr")

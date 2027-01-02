@@ -1,0 +1,15 @@
+/android/
+
+# Godot generated files
+.godot/
+
+# Imported assets and editor cache
+.import/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

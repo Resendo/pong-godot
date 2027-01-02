@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://djwewioeynbpj"]
+
+[ext_resource type="PackedScene" uid="uid://b1gl7bx2po703" path="res://scenes/scoreboard.tscn" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://bkgsgplmdrdk4" path="res://scenes/ball.tscn" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://qet1tfjqc86l" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://b6ql4m0c1bdlw" path="res://scenes/horizontal_wall.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://bgrhkn255jqto" path="res://scenes/enemy.tscn" id="4_p57ef"]
+[ext_resource type="Texture2D" uid="uid://bqa61is3ahnmy" path="res://assets/sprites/paddle.png" id="5_iywne"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(16, 720)
+
+[node name="Game" type="Node2D" unique_id=289407762]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1384935825]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1574504070]
+position = Vector2(640, 360)
+
+[node name="Scoreboard" parent="." unique_id=498049102 instance=ExtResource("1_lbhrr")]
+offset_left = 472.0
+offset_top = 40.0
+offset_right = 808.0
+offset_bottom = 88.0
+horizontal_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 1
+
+[node name="Ball" parent="." unique_id=1236797110 instance=ExtResource("1_lnu2h")]
+z_index = 5
+position = Vector2(640, 360)
+scale = Vector2(0.5, 0.5)
+
+[node name="Player" parent="." unique_id=1104631515 groups=["player"] instance=ExtResource("1_uwrxv")]
+position = Vector2(80, 360)
+collision_mask = 2
+
+[node name="Enemy" parent="." unique_id=1705020137 instance=ExtResource("4_p57ef")]
+position = Vector2(1200, 360)
+
+[node name="Horizontal Wall1" parent="." unique_id=577414904 instance=ExtResource("4_lbhrr")]
+position = Vector2(640, 8)
+scale = Vector2(80, 1)
+
+[node name="Horizontal Wall2" parent="." unique_id=389894634 instance=ExtResource("4_lbhrr")]
+position = Vector2(640, 712)
+scale = Vector2(80, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=142782758]
+position = Vector2(640, 360)
+scale = Vector2(0.5, 5.375)
+texture = ExtResource("5_iywne")
+
+[node name="Player Side" type="StaticBody2D" parent="." unique_id=930264292 groups=["player_wall"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player Side" unique_id=1657400511]
+position = Vector2(-8, 360)
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="Enemy Side" type="StaticBody2D" parent="." unique_id=632039839 groups=["enemy_wall"]]
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy Side" unique_id=1771026490]
+position = Vector2(1288, 360)
+shape = SubResource("RectangleShape2D_iywne")
